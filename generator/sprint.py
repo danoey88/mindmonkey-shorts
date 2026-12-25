@@ -21,6 +21,9 @@ def mk(c,mood,look,x,y,k,t,dy=0):
     c.save();c.translate(x-540*k,y-770*k);c.scale(k,k)
     c.rectangle(290,1300,500,2000);c.set_source_rgb(*OR);c.fill_preserve();c.set_source_rgb(*INK);c.set_line_width(10);c.stroke()
     monkey(c,mood,look,dy,t);c.rectangle(295,1290+dy,490,80-dy);c.set_source_rgb(*OR);c.fill();c.restore()
+def bar(c,t,end,y=408):
+    k=max(0,1-t/end);w=max(26,860*k);rr(c,110,y,860,28,14);c.set_source_rgba(0,0,0,.45);c.fill();rr(c,110,y,w,28,14);c.set_source_rgb(*(RED if k<.38 else Y));c.fill_preserve();c.set_source_rgb(*INK);c.set_line_width(5);c.stroke()
+punch=lambda t:1+.05*max(0,1-t/.35)+.025*math.sin(t*9)
 rc=random.Random(4);CF=[(rc.uniform(-1,1),rc.uniform(.5,1.2),rc.uniform(0,6),rc.choice([OR,GR,WH,RED,hx("3A8DFF")])) for _ in range(60)]
 def confetti(c,a):
     if a<=0:return
@@ -67,18 +70,25 @@ def spot(d):
     B=bg(a,b);G,c=surf();c.set_source_surface(B);c.paint()
     for i in range(nx):
         for j in range(ny): head(c,*pos(i,j),k,**(v if (i,j)==odd else {}))
-    hunt=[8,8.5,9,9.5][d];D=hunt+2.6;x,y=pos(*odd)
+    hunt=[8,8.5,8,8][d];D=hunt+2.3;x,y=pos(*odd);v2=d>1
     def f(c,t):
-        c.set_source_surface(G);c.paint()
-        if t<hunt-3: title(c,"ONE MONKEY","IS DIFFERENT!")
+        if v2 and t<hunt:
+            c.set_source_surface(B);c.paint()
+            for i in range(nx):
+                for j in range(ny):
+                    X,Z=pos(i,j);a=(26*max(0,1-t/1.4)+7)*k/.23;head(c,X,Z-a*abs(math.sin(t*5-i*.55-j*.4)),k,**(v if (i,j)==odd else {}))
+            bar(c,t,hunt)
+        else: c.set_source_surface(G);c.paint()
+        if v2 and t<hunt-3: title(c,"FIND THE ODD ONE",f"{int(hunt)} SECONDS. GO!",1,punch(t))
+        elif t<hunt-3: title(c,"ONE MONKEY","IS DIFFERENT!")
         elif t<hunt: title(c,"FOUND HIM?",str(3-int(min(2.99,t-hunt+3))))
         else:
             q=t-hunt;c.set_source_rgba(0,0,0,.62*sm(q/.2));c.paint();z=1+1.5*back(q/.35);R=360*k*z
-            X=min(max(x,R+20),W-R-20);ell(c,X,y,R,R,Y,INK,12);head(c,X,y+10*k*z,k*z,**v);title(c,"HERE HE IS!",why,back(q/.3))
+            X=min(max(x,R+20),W-R-20);ell(c,X,y,R,R,Y,INK,12);head(c,X,y+10*k*z,k*z,**v);title(c,"HERE HE IS!",why,back(q/.3));v2 and text(c,"HOW FAST WERE YOU?",540,1440 if y<1000 else 520,74,WH,back((q-.5)/.3) if q>.5 else .001)
     print("spot",d+1,"odd at col",odd[0]+1,"row",odd[1]+1);return D,f,[hunt-3,hunt-2,hunt-1],hunt,()
 # ---------- 2. illusions
 def illusion(d):
-    B=bg(*[("3B2F63","44376F"),("16324F","1B3B5C"),("7A2E3B","873746"),("23513F","2A5E4A")][d]);T=6.3;D=11.2
+    B=bg(*[("3B2F63","44376F"),("16324F","1B3B5C"),("7A2E3B","873746"),("23513F","2A5E4A")][d]);v2=d>1;T=4.8 if v2 else 6.3;D=T+(4.2 if v2 else 4.9)
     X,Yy,PW,PH=90,480,900,620
     def f(c,t):
         c.set_source_surface(B);c.paint();p=sm((t-T)/1.6);done=t>T+1.3
@@ -107,22 +117,23 @@ def illusion(d):
                 text(c,l,165,y,80,Y,1,0,20)
             q=("WHICH LINE","IS LONGER?","NEITHER!","SAME LENGTH")
         else:
-            c.save();rr(c,X,Yy,PW,PH,36);c.clip();c.set_source_rgb(.55,.55,.55);c.paint();rh=PH/9;tw=100;of=[0,.25,.5,.25,0,.25,.5,.25,0]
+            c.save();rr(c,X,Yy,PW,PH,36);c.clip();c.set_source_rgb(.55,.55,.55);c.paint();rh=PH/9;tw=100;of=[(z+(.05*math.sin(t*4+j) if v2 else 0)) for j,z in enumerate([0,.25,.5,.25,0,.25,.5,.25,0])]
             for r in range(9):
                 o=of[r]*tw*(1-p)
                 for k in range(-2,11):
                     c.rectangle(X+k*tw+o,Yy+r*rh+3,tw,rh-6);v=.04 if k%2 else .97;c.set_source_rgb(v,v,v);c.fill()
             c.restore();rr(c,X,Yy,PW,PH,36);c.set_source_rgb(*INK);c.set_line_width(10);c.stroke();q=("ARE THESE ROWS","STRAIGHT?","YES!","PERFECTLY STRAIGHT")
-        mk(c,"shock" if done else "watch",0,540,1335,.62,t)
-        if t<T: title(c,q[0],q[1])
-        elif done: title(c,q[2],q[3],back((t-T-1.3)/.3))
+        mk(c,"shock" if done else "watch",math.sin(t*4) if v2 and t<T else 0,540,1405 if v2 else 1335,.62,t,-22*abs(math.sin(t*5)) if v2 and t<T else 0)
+        if v2 and t<T: bar(c,t,T,418);title(c,*(("A OR B? QUICK!","WHICH IS LONGER?") if d==2 else ("QUICK! ARE THE ROWS","STRAIGHT OR SLANTED?")),1,punch(t))
+        elif t<T: title(c,q[0],q[1])
+        elif done: title(c,q[2],q[3],back((t-T-1.3)/.3));v2 and text(c,"DID IT FOOL YOU?",540,1162,72,Y,back((t-T-1.9)/.3) if t>T+1.9 else .001)
         else: title(c,"WATCH...","")
     return D,f,[],T+1.3,((T,"swish",1.4),)
 # ---------- 3. ropes
 def bomb(c,x,y):
     ell(c,x,y+8,48,48,hx("33333D"),INK,8);c.move_to(x+26,y-34);c.curve_to(x+36,y-62,x+58,y-52,x+62,y-70);c.set_source_rgb(*INK);c.set_line_width(9);c.stroke();ell(c,x+63,y-74,12,12,hx("FF9A2E"));ell(c,x-16,y-8,11,11,WH)
 def rope(d):
-    n=[3,4,5,5][d];K=[7,9,11,13][d];r=random.Random(300+d*7);B=bg(*[("3A9BDC","49A8E6"),("4CAF6D","5ABB7A"),("F0A030","F6AE45"),("9B59B6","A869C2")][d])
+    n=[3,4,5,5][d];K=[7,9,9,10][d];r=random.Random(300+d*7);B=bg(*[("3A9BDC","49A8E6"),("4CAF6D","5ABB7A"),("F0A030","F6AE45"),("9B59B6","A869C2")][d])
     while True:                                  # only neighbours swap, so every crossing is a clean X
         o=list(range(n));st=[o[:]];prev=set()
         for _ in range(K):
@@ -149,17 +160,28 @@ def rope(d):
         for q in qs: seg(c,q,max(0,i/K-.004),min(1,(i+1)/K+.004),col,18)
     end=st[-1].index(goal)
     for i in range(n):
-        text(c,"ABCDE"[i],sx[i],470,92,WH,1,0,24)
+        if d<2:text(c,"ABCDE"[i],sx[i],470,92,WH,1,0,24)
+        if d>1:continue
         if i==end:c.save();c.translate(sx[i],1300);c.scale(.8,.8);banana(c,0,0);c.restore()
         else:bomb(c,sx[i],1300)
-    hunt=[8.5,9.5,10.5,11.5][d];D=hunt+3.3;print("rope",d+1,"answer","ABCDE"[goal],"ends at slot",end+1)
+    v2=d>1;hunt=[8.5,9.5,8.5,9][d];D=hunt+(3 if v2 else 3.3);print("rope",d+1,"answer","ABCDE"[goal],"ends at slot",end+1)
     def f(c,t):
         c.set_source_surface(G);c.paint();u=sm((t-hunt)/1.5)
-        if t<hunt-3: title(c,"WHICH ROPE GETS","THE BANANA?")
+        if v2:
+            for i in range(n):
+                live=t<hunt;j=abs(math.sin(t*5-i*.7)) if live else 0;text(c,"ABCDE"[i],sx[i],482,92,WH,1+.16*j,0,24)
+                if i==end:c.save();c.translate(sx[i],1300-16*j);c.scale(.8+.1*j,.8+.1*j);banana(c,0,0);c.restore()
+                else:
+                    X=sx[i]+(5*math.sin(t*38+i) if live else 0);bomb(c,X,1300)
+                    if live:
+                        z=12+9*abs(math.sin(t*17+i*2));ell(c,X+63,1226,z,z,hx("FFE14D"));ell(c,X+63,1226,z*.5,z*.5,WH)
+            if t<hunt:bar(c,t,hunt,404)
+        if v2 and t<hunt-3: title(c,"4 BOMBS, 1 BANANA","PICK A ROPE. GO!",1,punch(t))
+        elif t<hunt-3: title(c,"WHICH ROPE GETS","THE BANANA?")
         elif t<hunt: title(c,"LOCK IT IN!",str(3-int(min(2.99,t-hunt+3))))
         else:
-            seg(c,goal,0,max(.01,u),RED,22);text(c,"ABCDE"[goal],sx[goal],470,92,Y,1+.35*back((t-hunt)/.3),0,24)
-            if u>.98: title(c,"IT'S "+"ABCDE"[goal]+"!","DID YOU GET IT?",back((t-hunt-1.5)/.3))
+            seg(c,goal,0,max(.01,u),RED,22);text(c,"ABCDE"[goal],sx[goal],482 if v2 else 470,92,Y,1+.35*back((t-hunt)/.3),0,24)
+            if u>.98: title(c,"IT'S "+"ABCDE"[goal]+"!","WHAT DID YOU PICK?" if v2 else "DID YOU GET IT?",back((t-hunt-1.5)/.3))
         won=t>hunt+1.5;mk(c,"happy" if won else "watch",0,540,1570,.6,t,-60*abs(math.sin((t-hunt)*8)) if won else 0);confetti(c,t-hunt-1.5)
     return D,f,[hunt-3,hunt-2,hunt-1],hunt+1.5,((hunt,"swish",1.4),)
 # ---------- 4. memory
