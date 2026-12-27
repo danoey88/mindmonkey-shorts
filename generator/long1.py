@@ -266,7 +266,7 @@ def outro():
         elif t<a: ttl(c,"YOU OPENED IT!","",1)
         else: ttl(c,"COMMENT YOUR SCORE!","NEXT: YOUR EYES LIE TO YOU",back((t-b)/.3))
         mon(c,"shock" if t<a else "watch",.6*math.sin(t),285,650,.86,t,e if t>=a else 0,-26*abs(math.sin(t*9)) if t<a else 4*math.sin(t*2.2))
-    return D,f,v,[],1.2,((.1,"swish",.8),)
+    return D,f,v,[],D-1.6,((.1,"swish",.8),)
 SEG=[intro,l1,l2,l3,l4,l5,half,l6,l7,l8,l9,l10,outro]
 def fr(f,t,e): s,c=surf();f(c,t,e);s.flush();return cv2.cvtColor(np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4),cv2.COLOR_BGRA2RGB)
 def make(i,out):
