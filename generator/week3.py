@@ -3,7 +3,7 @@ import week2 as K
 from week2 import *
 def B2(a,b): return bg(a,b)
 def bn(c,x,y,k=1.,r=0): c.save();c.translate(x,y);c.scale(k,k);banana(c,0,4,r);c.restore()
-def reveal(t,h): return back((t-h)/.3) if t>h else 0
+def reveal(t,h): return max(.001,back((t-h)/.3)) if t>h else .001
 def paint(c,B): c.set_source_surface(B);c.paint()
 def crescent(c,x,y,k,r,f):
     c.save();c.translate(x,y);c.rotate(r);c.scale(k,k);c.new_path();c.arc(0,0,80,.62,2*math.pi-.62);c.arc_negative(48,0,52,2*math.pi-1.15,1.15);c.close_path();c.set_source_rgb(*f);c.fill_preserve();c.set_source_rgb(*INK);c.set_line_width(9);c.set_line_join(C.LINE_JOIN_ROUND);c.stroke();c.restore()
