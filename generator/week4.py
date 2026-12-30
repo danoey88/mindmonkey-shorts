@@ -200,7 +200,37 @@ def leet():
         else: title(c,"YOU READ IT!","SMART BRAIN",reveal(t,h))
         mon(c,"happy" if t>h else "watch",math.sin(t*2),540,1490,.55,t,e)
     return D,f,v,[h-3,h-2,h-1],h,()
-K.ALL.clear();K.ALL.update(thu_a_tongue=tongue,thu_b_munker=munker,thu_c_fruit=fruit,thu_d_swap=swap,thu_e_react=react,thu_f_tables=tables,thu_g_tri=tri,thu_h_boxes=boxes,thu_i_leet=leet,thu_j_fire=fire)
+# 11 a monkey hiding among coconuts
+def coco():
+    v=Track();v.say("Forty eight coconuts. And one monkey, hiding!",.15);v.say("Look for his little ears!",at=4.4);h=9.2;v.say("Found you! Nice costume.",at=h+.2);v.say("How many seconds did you need?");D=v.end()+.4;nx,ny=7,7;odd=(2,4);r=random.Random(77);B=B2("2AA5C9","3BB3D5");P_={(i,j):(75+155*i+r.uniform(-10,10),535+142*j+r.uniform(-10,10),r.uniform(-.5,.5)) for i in range(nx) for j in range(ny)}
+    def nut(c,x,y,k,w,m=0):
+        c.save();c.translate(x,y);c.rotate(w);c.scale(k,k)
+        if m: [(ell(c,q*60,-8,20,22,hx("7A4A25"),INK,8),ell(c,q*62,-7,9,11,FACE)) for q in(-1,1)]
+        ell(c,0,0,64,62,hx("7A4A25"),INK,9)
+        for a in(-.9,-.2,.5): c.move_to(-46*math.cos(a),-50*math.sin(a)+6);c.line_to(-30*math.cos(a),-40*math.sin(a)+6);c.set_source_rgb(*hx("9A6538"));c.set_line_width(6);c.stroke()
+        [ell(c,u,z,8,10,INK) for u,z in((-16,-14),(14,-16),(0,10))];c.restore()
+    def f(c,t,e):
+        paint(c,B);q=t-h
+        for z,(x,y,a) in P_.items(): nut(c,x,y+5*math.sin(t*3+x),.86,a*.4+.16*math.sin(t*2.6+y),z==odd)
+        if t<h: bar(c,t,h);cd(c,t,h,"48 COCONUTS","1 IS A MONKEY!")
+        else: c.set_source_rgba(0,0,0,.62*sm(q/.2));c.paint();z=reveal(t,h);ell(c,540,930,330*z,330*z,Y,INK,12);nut(c,540,930,3.3*z,.1*math.sin(t*6),1);title(c,"FOUND YOU!","NICE COSTUME",z)
+        mon(c,"shock" if 0<q<.8 else "watch",0,540,1690,.34,t,e)
+    return D,f,v,[h-3,h-2,h-1],h,()
+# 12 one star has six points
+def stars():
+    v=Track();v.say("All these stars have five points. Except one!",.15);v.say("They keep spinning. Good luck!",at=4.6);h=9.8;v.say("Six points! Right here.",at=h+.2);v.say("This one was hard. Did you get it?");D=v.end()+.4;nx,ny=6,7;odd=(4,2);r=random.Random(9);B=B2("4B2E83","573993");P_={(i,j):(90+180*i+r.uniform(-10,10),535+142*j+r.uniform(-8,8),r.uniform(0,6),r.choice([-1,1])*r.uniform(.5,.9)) for i in range(nx) for j in range(ny)}
+    def st(c,x,y,R,n,a,f):
+        c.new_path()
+        for i in range(2*n): w=a+i*math.pi/n;q=R if i%2==0 else R*.5;c.line_to(x+q*math.cos(w),y+q*math.sin(w))
+        c.close_path();c.set_source_rgb(*f);c.fill_preserve();c.set_source_rgb(*INK);c.set_line_width(9);c.set_line_join(C.LINE_JOIN_ROUND);c.stroke()
+    def f(c,t,e):
+        paint(c,B);q=t-h
+        for z,(x,y,a,w) in P_.items(): st(c,x,y,64,6 if z==odd else 5,a+w*t,Y)
+        if t<h: bar(c,t,h);cd(c,t,h,"ONE STAR HAS","6 POINTS!")
+        else: c.set_source_rgba(0,0,0,.62*sm(q/.2));c.paint();z=reveal(t,h);ell(c,540,930,330*z,330*z,hx("3A8DFF"),INK,12);st(c,540,930,240*z,6,t*.5,Y);[text(c,str(i+1),540+275*math.cos(t*.5+i*math.pi/3),930+275*math.sin(t*.5+i*math.pi/3),76,WH,reveal(t,h+.4+i*.14),0,16) for i in range(6)];title(c,"6 POINTS!","DID YOU GET IT?",z)
+        mon(c,"happy" if q>.3 else "watch",0,540,1700,.33,t,e)
+    return D,f,v,[h-3,h-2,h-1],h,()
+K.ALL.clear();K.ALL.update(thu_a_tongue=tongue,thu_b_munker=munker,thu_c_fruit=fruit,thu_d_swap=swap,thu_e_react=react,thu_f_tables=tables,thu_g_tri=tri,thu_h_boxes=boxes,thu_i_leet=leet,thu_j_fire=fire,thu_k_coco=coco,thu_l_stars=stars)
 if __name__=="__main__":
     if sys.argv[1]=="sheet":
         R=[]

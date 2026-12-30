@@ -9,3 +9,6 @@
 20:00 thu_f_tables | Which table is longer? Red or blue? 📏 | They fooled me too. Which one did you pick? #shorts #opticalillusion #brain
 21:00 thu_g_tri | How many triangles? 🔺 Most people miss some | Write your number before the answer! #shorts #puzzle #brainteaser
 22:00 thu_j_fire | Count the GOLD fireworks 🎆 Happy 2027! | How many did you count? Happy New Year from Mind Monkey! #shorts #happynewyear #2027
+Extra two (12 a day trial):
+13:00 thu_k_coco | 48 coconuts, 1 is a monkey 🥥🐵 Find him | He is hiding in plain sight. How many seconds did you need? #shorts #findit #brainteaser
+16:30 thu_l_stars | One star has 6 points ⭐ Can you find it? | They all keep spinning. This one is hard! #shorts #findit #puzzle
